@@ -1,0 +1,877 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lucky Route MVP Mockup</title>
+  <style>
+    :root {
+      --ink: #172026;
+      --muted: #66727c;
+      --line: #d8e0db;
+      --bg: #f5f7f2;
+      --panel: #ffffff;
+      --green: #1f6b57;
+      --green-2: #d9efe6;
+      --gold: #c4932f;
+      --gold-2: #fff2ca;
+      --coral: #d85c4a;
+      --coral-2: #f9ddd7;
+      --lav: #e9e3f7;
+      --blue: #2d6cdf;
+      --shadow: 0 24px 70px rgba(23, 32, 38, .12);
+      font-family: Aptos, "Yu Gothic UI", "Hiragino Sans", Meiryo, sans-serif;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: minmax(380px, 430px) minmax(520px, 1fr);
+      gap: 28px;
+      padding: 26px;
+      max-width: 1440px;
+      margin: 0 auto;
+    }
+
+    .phone-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: start;
+    }
+
+    .phone {
+      width: 390px;
+      min-height: 820px;
+      background: #fbfcfa;
+      border: 1px solid #cfd8d2;
+      border-radius: 32px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      position: sticky;
+      top: 22px;
+    }
+
+    .status {
+      height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 24px;
+      font-size: 12px;
+      color: var(--muted);
+      background: #ffffff;
+    }
+
+    .app-head {
+      padding: 18px 20px 12px;
+      background: #ffffff;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .brand-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .mark {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      letter-spacing: 0;
+      box-shadow: 0 8px 20px rgba(31, 107, 87, .2);
+    }
+
+    h1, h2, h3, p { margin: 0; }
+    h1 {
+      font-size: 20px;
+      line-height: 1.15;
+      letter-spacing: 0;
+    }
+
+    .sub {
+      color: var(--muted);
+      font-size: 12px;
+      margin-top: 3px;
+    }
+
+    .coin {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 11px;
+      border-radius: 999px;
+      background: var(--gold-2);
+      color: #7b5a11;
+      font-weight: 800;
+      font-size: 13px;
+      white-space: nowrap;
+    }
+
+    .screen {
+      display: none;
+      padding: 18px 18px 104px;
+      min-height: 684px;
+    }
+    .screen.active { display: block; }
+
+    .hero-card {
+      background: var(--green);
+      color: #fff;
+      border-radius: 24px;
+      padding: 22px;
+      min-height: 186px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      right: -68px;
+      top: -48px;
+      border: 28px solid rgba(255,255,255,.14);
+      border-radius: 50%;
+    }
+
+    .kicker {
+      font-size: 12px;
+      font-weight: 800;
+      color: rgba(255,255,255,.74);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+    }
+
+    .direction {
+      display: flex;
+      align-items: end;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    .direction strong {
+      font-size: 68px;
+      line-height: .9;
+      font-family: Georgia, "Yu Mincho", serif;
+      letter-spacing: 0;
+    }
+
+    .direction span {
+      padding-bottom: 8px;
+      font-size: 15px;
+      font-weight: 800;
+    }
+
+    .hero-card p {
+      margin-top: 16px;
+      max-width: 248px;
+      color: rgba(255,255,255,.88);
+      line-height: 1.6;
+      font-size: 14px;
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+      margin-top: 14px;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      box-shadow: 0 10px 24px rgba(23, 32, 38, .04);
+    }
+
+    .card h2 {
+      font-size: 17px;
+      line-height: 1.35;
+      margin-bottom: 8px;
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 13px;
+      line-height: 1.55;
+    }
+
+    .metric {
+      font-size: 28px;
+      font-weight: 900;
+      color: var(--green);
+      margin-top: 6px;
+    }
+
+    .mission {
+      margin-top: 14px;
+      display: grid;
+      gap: 10px;
+    }
+
+    .mission-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 13px;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+    }
+
+    .mini-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      flex: 0 0 auto;
+      background: var(--green-2);
+      color: var(--green);
+      font-weight: 900;
+    }
+
+    .mission-item strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 3px;
+    }
+
+    .mission-item span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .primary {
+      width: 100%;
+      border: 0;
+      min-height: 52px;
+      border-radius: 18px;
+      background: var(--green);
+      color: #fff;
+      font-weight: 900;
+      font-size: 16px;
+      cursor: pointer;
+      margin-top: 16px;
+      box-shadow: 0 12px 24px rgba(31, 107, 87, .2);
+    }
+
+    .secondary {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--green);
+      min-height: 44px;
+      border-radius: 14px;
+      padding: 0 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .compass {
+      position: relative;
+      width: 270px;
+      height: 270px;
+      border-radius: 50%;
+      margin: 8px auto 18px;
+      background:
+        linear-gradient(90deg, transparent 49.5%, rgba(31,107,87,.16) 49.5% 50.5%, transparent 50.5%),
+        linear-gradient(0deg, transparent 49.5%, rgba(31,107,87,.16) 49.5% 50.5%, transparent 50.5%),
+        #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: inset 0 0 0 22px #f7faf7;
+    }
+
+    .compass .center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: 92px;
+      height: 92px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--green);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 44px;
+      font-family: Georgia, "Yu Mincho", serif;
+      font-weight: 900;
+    }
+
+    .label {
+      position: absolute;
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 800;
+    }
+    .n { left: 50%; top: 22px; transform: translateX(-50%); }
+    .s { left: 50%; bottom: 22px; transform: translateX(-50%); }
+    .e { right: 24px; top: 50%; transform: translateY(-50%); color: var(--gold); }
+    .w { left: 24px; top: 50%; transform: translateY(-50%); }
+
+    .map {
+      height: 300px;
+      border-radius: 24px;
+      border: 1px solid var(--line);
+      background:
+        linear-gradient(30deg, transparent 0 38%, rgba(196,147,47,.18) 38% 43%, transparent 43%),
+        linear-gradient(110deg, transparent 0 48%, rgba(31,107,87,.14) 48% 54%, transparent 54%),
+        linear-gradient(0deg, #f2f5ee, #ffffff);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .pin {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      border-radius: 50% 50% 50% 8px;
+      transform: rotate(-45deg);
+      background: var(--green);
+      left: 168px;
+      top: 92px;
+      box-shadow: 0 14px 28px rgba(31, 107, 87, .2);
+    }
+    .pin::after {
+      content: "東";
+      position: absolute;
+      inset: 11px;
+      border-radius: 50%;
+      background: #fff;
+      color: var(--green);
+      display: grid;
+      place-items: center;
+      transform: rotate(45deg);
+      font-weight: 900;
+    }
+
+    .route {
+      position: absolute;
+      left: 68px;
+      top: 206px;
+      right: 40px;
+      height: 4px;
+      background: repeating-linear-gradient(90deg, var(--gold) 0 14px, transparent 14px 24px);
+      transform: rotate(-24deg);
+    }
+
+    .timer {
+      position: absolute;
+      left: 18px;
+      bottom: 18px;
+      right: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px;
+      border-radius: 18px;
+      background: rgba(255,255,255,.9);
+      border: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+    }
+
+    .timer strong {
+      font-size: 28px;
+      color: var(--green);
+    }
+
+    .success {
+      text-align: center;
+      padding: 24px 10px 0;
+    }
+
+    .seal {
+      width: 144px;
+      height: 144px;
+      margin: 8px auto 18px;
+      border-radius: 50%;
+      background: var(--gold-2);
+      color: #8a6412;
+      display: grid;
+      place-items: center;
+      font-size: 58px;
+      font-weight: 900;
+      border: 10px solid #fff;
+      box-shadow: 0 14px 32px rgba(196,147,47,.22);
+    }
+
+    .reward-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .reward {
+      min-height: 154px;
+      border-radius: 20px;
+      padding: 14px;
+      border: 1px solid var(--line);
+      background: #fff;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .reward::after {
+      content: "";
+      position: absolute;
+      right: -20px;
+      bottom: -24px;
+      width: 96px;
+      height: 96px;
+      border-radius: 22px;
+      transform: rotate(18deg);
+      opacity: .8;
+    }
+    .reward.green::after { background: var(--green-2); }
+    .reward.gold::after { background: var(--gold-2); }
+    .reward.coral::after { background: var(--coral-2); }
+    .reward.lav::after { background: var(--lav); }
+
+    .reward strong {
+      display: block;
+      font-size: 15px;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .reward span {
+      font-size: 12px;
+      color: var(--muted);
+      position: relative;
+      z-index: 1;
+    }
+
+    .external {
+      display: grid;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .banner {
+      border-radius: 18px;
+      padding: 16px;
+      border: 1px solid var(--line);
+      background: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .banner strong { font-size: 14px; }
+    .banner span { font-size: 12px; color: var(--muted); display: block; margin-top: 3px; }
+
+    .bottom-nav {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      background: rgba(255,255,255,.96);
+      border-top: 1px solid var(--line);
+      padding: 8px 8px 14px;
+    }
+
+    .nav-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 800;
+      min-height: 54px;
+      border-radius: 14px;
+      cursor: pointer;
+    }
+
+    .nav-btn .ico {
+      display: block;
+      width: 24px;
+      height: 24px;
+      margin: 0 auto 4px;
+      border-radius: 9px;
+      background: #eef2ee;
+      color: currentColor;
+      line-height: 24px;
+    }
+
+    .nav-btn.active {
+      color: var(--green);
+      background: var(--green-2);
+    }
+
+    .side {
+      min-width: 0;
+      display: grid;
+      gap: 18px;
+      align-content: start;
+    }
+
+    .toolbar {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 14px;
+      box-shadow: 0 12px 30px rgba(23,32,38,.05);
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .tool-btn {
+      border: 1px solid var(--line);
+      background: #fff;
+      color: var(--ink);
+      min-height: 40px;
+      padding: 0 14px;
+      border-radius: 14px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .tool-btn.active {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+
+    .panel {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(23,32,38,.05);
+    }
+
+    .panel h2 {
+      font-size: 24px;
+      margin-bottom: 14px;
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      align-items: stretch;
+    }
+
+    .flow-step {
+      min-height: 96px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 13px;
+      background: #fff;
+      position: relative;
+    }
+
+    .flow-step::after {
+      content: "";
+      position: absolute;
+      right: -9px;
+      top: 42px;
+      width: 16px;
+      height: 2px;
+      background: var(--gold);
+    }
+    .flow-step:last-child::after { display: none; }
+
+    .flow-step strong {
+      display: block;
+      font-size: 14px;
+      margin-bottom: 8px;
+    }
+    .flow-step span { color: var(--muted); font-size: 12px; line-height: 1.45; }
+
+    .admin-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    .admin-card {
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 16px;
+      background: #fff;
+      min-height: 116px;
+    }
+    .admin-card span { color: var(--muted); font-size: 12px; }
+    .admin-card strong { display: block; font-size: 30px; margin-top: 10px; color: var(--green); }
+
+    .bar {
+      height: 9px;
+      border-radius: 999px;
+      background: #eef2ee;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .bar i {
+      display: block;
+      height: 100%;
+      width: var(--w);
+      background: var(--gold);
+      border-radius: inherit;
+    }
+
+    .api-list {
+      display: grid;
+      gap: 9px;
+      margin-top: 12px;
+    }
+
+    .api {
+      display: grid;
+      grid-template-columns: 110px 1fr 42px;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      background: #fff;
+      font-size: 13px;
+    }
+
+    .method {
+      color: var(--green);
+      font-weight: 900;
+      font-family: "Cascadia Mono", Consolas, monospace;
+    }
+
+    .badge {
+      justify-self: end;
+      width: 34px;
+      height: 30px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--green-2);
+      color: var(--green);
+      font-weight: 900;
+      font-size: 12px;
+    }
+
+    @media (max-width: 960px) {
+      .shell {
+        grid-template-columns: 1fr;
+        padding: 0;
+        gap: 0;
+      }
+      .phone {
+        width: 100%;
+        min-height: 100vh;
+        border-radius: 0;
+        border: 0;
+        position: relative;
+        top: auto;
+      }
+      .phone-wrap { display: block; }
+      .side { padding: 18px; }
+      .flow, .admin-grid { grid-template-columns: 1fr; }
+      .api { grid-template-columns: 1fr; }
+      .badge { justify-self: start; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="phone-wrap" aria-label="Lucky Route mobile mockup">
+      <div class="phone">
+        <div class="status"><span>9:41</span><span>LIFF Preview</span></div>
+        <header class="app-head">
+          <div class="brand-row">
+            <div class="brand">
+              <div class="mark">LR</div>
+              <div>
+                <h1>Lucky Route</h1>
+                <p class="sub">今日の吉方取り</p>
+              </div>
+            </div>
+            <div class="coin">C 120</div>
+          </div>
+        </header>
+
+        <section class="screen active" data-screen="home">
+          <div class="hero-card">
+            <div class="kicker">Daily Mission</div>
+            <div class="direction"><strong>東</strong><span>おすすめ方位</span></div>
+            <p>東方面のカフェか公園で20分。仕事運とご縁のチャージ日。</p>
+          </div>
+          <div class="row">
+            <div class="card"><h2>連続達成</h2><p>昨日もチェックイン済み</p><div class="metric">3日</div></div>
+            <div class="card"><h2>週間目標</h2><p>あと1回でボーナス</p><div class="metric">2/3</div></div>
+          </div>
+          <div class="mission">
+            <div class="mission-item"><div class="mini-icon">1</div><div><strong>今日の吉方位を見る</strong><span>完了済み</span></div></div>
+            <div class="mission-item"><div class="mini-icon">2</div><div><strong>東方面で20分滞在</strong><span>達成で10コイン</span></div></div>
+            <div class="mission-item"><div class="mini-icon">3</div><div><strong>達成カードを受け取る</strong><span>初回限定報酬あり</span></div></div>
+          </div>
+          <button class="primary" data-go="today">今日の方位を確認</button>
+        </section>
+
+        <section class="screen" data-screen="today">
+          <div class="compass" aria-label="Compass">
+            <span class="label n">北</span><span class="label s">南</span><span class="label e">東</span><span class="label w">西</span>
+            <div class="center">東</div>
+          </div>
+          <div class="card">
+            <h2>今日のラッキーアクション</h2>
+            <p>東方面へ移動し、カフェ・公園・神社などで20分過ごす。チェックイン後に開運カードを獲得。</p>
+          </div>
+          <div class="row">
+            <div class="card"><h2>注意方位</h2><p>西は控えめに。長時間滞在は避ける。</p></div>
+            <div class="card"><h2>おすすめ</h2><p>水辺、緑の多い場所、朝の移動。</p></div>
+          </div>
+          <button class="primary" data-go="checkin">チェックインへ</button>
+        </section>
+
+        <section class="screen" data-screen="checkin">
+          <div class="map">
+            <div class="route"></div>
+            <div class="pin"></div>
+            <div class="timer"><span>滞在時間</span><strong>18:42</strong></div>
+          </div>
+          <div class="card" style="margin-top:14px">
+            <h2>東方面エリアに到着</h2>
+            <p>20分滞在後に達成判定できます。GPS誤差がある場合は再取得します。</p>
+          </div>
+          <button class="primary" data-go="result">達成判定する</button>
+          <button class="secondary" data-go="today" style="width:100%;margin-top:10px">方位に戻る</button>
+        </section>
+
+        <section class="screen" data-screen="result">
+          <div class="success">
+            <div class="seal">吉</div>
+            <h2 style="font-size:28px">開運チャージ完了</h2>
+            <p style="margin-top:10px;color:var(--muted);line-height:1.7">東のエネルギーを受け取りました。今日の達成報酬を付与しました。</p>
+          </div>
+          <div class="row">
+            <div class="card"><h2>獲得コイン</h2><div class="metric">+10</div></div>
+            <div class="card"><h2>称号</h2><p>東のご縁を呼ぶ人</p></div>
+          </div>
+          <button class="primary" data-go="rewards">報酬を見る</button>
+        </section>
+
+        <section class="screen" data-screen="profile">
+          <div class="card">
+            <h2>マイページ</h2>
+            <p>本命星: 三碧木星 / 今月のテーマ: 新しい出会い</p>
+          </div>
+          <div class="row">
+            <div class="card"><h2>累計</h2><div class="metric">18回</div></div>
+            <div class="card"><h2>保有</h2><div class="metric">120C</div></div>
+          </div>
+          <div class="external">
+            <div class="banner"><div><strong>ラキカレ連携</strong><span>プレミアム機能を確認</span></div><button class="secondary">開く</button></div>
+            <div class="banner"><div><strong>虎の巻</strong><span>詳しい鑑定書へ</span></div><button class="secondary">見る</button></div>
+          </div>
+        </section>
+
+        <section class="screen" data-screen="rewards">
+          <div class="reward-grid">
+            <div class="reward green"><strong>東の開運カード</strong><span>本日獲得</span></div>
+            <div class="reward gold"><strong>3日連続称号</strong><span>装備中</span></div>
+            <div class="reward coral"><strong>朝カフェ壁紙</strong><span>50Cで交換</span></div>
+            <div class="reward lav"><strong>ご縁のオーラ</strong><span>次フェーズ候補</span></div>
+          </div>
+          <button class="primary" data-go="profile">マイページへ</button>
+        </section>
+
+        <nav class="bottom-nav" aria-label="Primary navigation">
+          <button class="nav-btn active" data-go="home"><span class="ico">H</span>ホーム</button>
+          <button class="nav-btn" data-go="today"><span class="ico">E</span>方位</button>
+          <button class="nav-btn" data-go="checkin"><span class="ico">C</span>達成</button>
+          <button class="nav-btn" data-go="rewards"><span class="ico">R</span>報酬</button>
+          <button class="nav-btn" data-go="profile"><span class="ico">M</span>マイ</button>
+        </nav>
+      </div>
+    </section>
+
+    <aside class="side">
+      <div class="toolbar" aria-label="Mockup screen shortcuts">
+        <button class="tool-btn active" data-go="home">ホーム</button>
+        <button class="tool-btn" data-go="today">吉方位</button>
+        <button class="tool-btn" data-go="checkin">チェックイン</button>
+        <button class="tool-btn" data-go="result">達成結果</button>
+        <button class="tool-btn" data-go="profile">マイページ</button>
+        <button class="tool-btn" data-go="rewards">報酬</button>
+      </div>
+
+      <section class="panel">
+        <h2>ユーザー画面遷移</h2>
+        <div class="flow">
+          <div class="flow-step"><strong>LINE通知</strong><span>今日の吉方位を配信</span></div>
+          <div class="flow-step"><strong>ホーム</strong><span>ミッションと状態を表示</span></div>
+          <div class="flow-step"><strong>吉方位</strong><span>方位と行動を確認</span></div>
+          <div class="flow-step"><strong>チェックイン</strong><span>GPSと滞在を判定</span></div>
+          <div class="flow-step"><strong>報酬</strong><span>コイン・称号・カード</span></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>管理画面プレビュー</h2>
+        <div class="admin-grid">
+          <div class="admin-card"><span>登録者</span><strong>248</strong><div class="bar"><i style="--w:72%"></i></div></div>
+          <div class="admin-card"><span>初回チェックイン率</span><strong>34%</strong><div class="bar"><i style="--w:34%"></i></div></div>
+          <div class="admin-card"><span>7日後継続率</span><strong>22%</strong><div class="bar"><i style="--w:22%"></i></div></div>
+          <div class="admin-card"><span>外部導線CTR</span><strong>8.6%</strong><div class="bar"><i style="--w:46%"></i></div></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>必要APIの粒度</h2>
+        <div class="api-list">
+          <div class="api"><span class="method">POST</span><span>/auth/line-login</span><span class="badge">A</span></div>
+          <div class="api"><span class="method">POST</span><span>/users/profile</span><span class="badge">A</span></div>
+          <div class="api"><span class="method">GET</span><span>/fortune/today</span><span class="badge">A</span></div>
+          <div class="api"><span class="method">POST</span><span>/checkins/validate</span><span class="badge">A</span></div>
+          <div class="api"><span class="method">POST</span><span>/rewards/claim</span><span class="badge">A</span></div>
+          <div class="api"><span class="method">GET</span><span>/admin/metrics</span><span class="badge">A</span></div>
+        </div>
+      </section>
+    </aside>
+  </main>
+
+  <script>
+    const screens = [...document.querySelectorAll(".screen")];
+    const controls = [...document.querySelectorAll("[data-go]")];
+
+    function showScreen(name) {
+      screens.forEach(screen => screen.classList.toggle("active", screen.dataset.screen === name));
+      controls.forEach(button => button.classList.toggle("active", button.dataset.go === name));
+      const phone = document.querySelector(".phone");
+      if (window.innerWidth < 960) phone.scrollIntoView({ block: "start" });
+    }
+
+    controls.forEach(button => {
+      button.addEventListener("click", () => showScreen(button.dataset.go));
+    });
+  </script>
+</body>
+</html>
